@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lantern District · Lane 62</title>
+<style>body{color:#ffebc1;background:#100e18;text-align:center;margin:25vh auto;padding:20px;font:17px system-ui}h1{font:36px Georgia}a{color:inherit}</style>
+<h1>Lantern District</h1><p id="status">Loading the street…</p>
+<noscript>Enable JavaScript to play.</noscript>
+<script>
+const gl=document.createElement('canvas').getContext('webgl2');
+if(!gl||!gl.getExtension('EXT_color_buffer_float')){
+ document.getElementById('status').textContent='This game needs WebGL 2 with floating-point colour support. Try a browser with hardware acceleration enabled.';
+}else{
+ const mobile=!!gl.getExtension('WEBGL_compressed_texture_astc');
+ gl.getExtension('WEBGL_lose_context')?.loseContext();
+ const quality=new URLSearchParams(location.search).get('quality');
+ location.replace((mobile?'fold-5da12f00799a.html':'fold-38973517445d.html')+'?quality='+(['auto','540','600','660','840','960','1080'].includes(quality)?quality:'1080'));
+}
+</script></html>
